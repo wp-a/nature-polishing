@@ -64,7 +64,35 @@ problems before redesign:
 
 ## Forward Evaluation
 
-To be completed after the new Skill, plugin package, examples, and temporary
-installation smoke tests are in place. If the isolated model channel remains
-unavailable, this section will report that limitation and rely only on the
-reproducible static and installation checks.
+Date: 2026-07-16
+
+### Installation smoke tests
+
+Three isolated filesystem checks passed:
+
+1. A direct Codex Skill copy containing only `SKILL.md` and `references/`
+   resolved all six conditional references relative to the installed Skill.
+2. The Claude Code marketplace entry resolved its plugin manifest and packaged
+   `skills/paper-refine/SKILL.md` entry.
+3. A copied plugin archive remained self-contained, with both platform
+   manifests and all six references available without the repository root.
+
+These checks establish packaging and relative-path integrity. They do not score
+the quality of a model rewrite.
+
+### Dynamic outcome
+
+An isolated Codex CLI forward run was attempted with the new Skill installed in
+a temporary `CODEX_HOME` and the retrospective-observational causality
+scenario. The model stream disconnected repeatedly, exhausted five WebSocket
+retries, fell back to HTTP, and timed out in the same way as the no-Skill
+baseline. The process was interrupted after the fallback failed. No final
+response was produced, so trigger behavior, claim calibration, naturalness, and
+output-contract compliance could not be scored dynamically.
+
+The reproducible evidence for this release is therefore limited to static
+trigger fixtures, protected-content fixtures, example contracts, plugin and
+Skill validators, repository mutation tests, and installation smoke tests. A
+future evaluation may add model-output comparisons when the isolated CLI model
+channel is operational; it must retain the same scenarios and record the raw
+outputs rather than infer success from the prompt design.
