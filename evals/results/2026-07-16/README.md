@@ -1,17 +1,23 @@
 # Forward Evaluation Run: 2026-07-16
 
-- Runner: Claude Code CLI `2.1.205`
-- Model reported by CLI: `claude-fable-5`
-- Plugin source: local `plugins/paper-refine`
+- Runner and model: recorded per case in generated `metadata.json`
+- Plugin source: local `plugins/paper-refine`, loaded explicitly
+- Isolation: temporary HOME and workspace; only sanitized user-level auth and
+  model settings are copied, while project/local settings, user Skills/plugins,
+  memory, and MCP servers are excluded; the built-in `Skill` loader is the only
+  enabled tool
 - Runs per case: 1
-- Positive cases: explicit `$paper-refine` invocation
+- Positive cases: explicit Claude Code plugin invocation via
+  `/paper-refine:paper-refine`
 - Negative case: natural-language near miss without explicit invocation
 
-The first claim-calibration attempts exposed invented cohort structure,
-confounding, reverse causation, and future-study recommendations. The Skill was
-tightened and the committed output is the first run that passed the final
-deterministic criteria. The minimal-change, LaTeX, and near-miss outputs are the
-first scored runs after those criteria were defined.
+The committed files are a fresh isolated run after the final deterministic
+criteria were defined. `metadata.json` records the CLI version, model, session,
+timestamp, cost, prompt hash, output hash, loaded Skill-bundle hash, and
+isolation settings for every case. For environment auditing it records only
+the names of sanitized user-setting and process variables, never their values.
+The grader applies the evidence boundary to the whole response and checks claim
+semantics specifically inside `Refined text`.
 
 Regenerate deliberately with:
 

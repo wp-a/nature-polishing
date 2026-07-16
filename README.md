@@ -28,6 +28,7 @@ PaperRefine 不只是替换同义词。它先保护数字、引用、术语、�
 ## 为什么有用
 
 - **先改逻辑，再改句子**：处理段落职责、论证顺序、重复和缺失桥接，不在坏逻辑上做表面润色。
+- **高风险优先**：先查标题、摘要结尾、贡献点及因果、机制、泛化、创新性和性能主张，再处理普通语法与措辞。
 - **主张不越过证据**：区分观察、关联、预测、因果、机制、创新性和泛化，不把相关性写成因果性。
 - **中文科研写作友好**：把中文草稿重组为自然英文，而不是逐句直译；默认用中文解释主要修改。
 - **修改可以核对**：支持 Before/After change ledger，并把需要作者判断的项目标记为 `author-check`。
@@ -53,19 +54,27 @@ claude plugin install paper-refine@paper-refine
 
 ## 直接这样用
 
+### Codex
+
 ```text
 使用 $paper-refine 润色这段英文论文，保留所有数字、引用和限定条件，并用中文说明关键修改。
 ```
 
-```text
-使用 $paper-refine 把这段中文 Results 改写成严谨、自然的学术英文，不要新增实验或机制。
-```
+### Claude Code 插件
 
 ```text
-使用 $paper-refine 检查这段 Discussion 的因果、泛化和创新性主张；给我 Before/After 修改对照。
+/paper-refine:paper-refine 把这段中文 Results 改写成严谨、自然的学术英文，不要新增实验或机制。
 ```
 
-推荐显式写 `使用 $paper-refine ...`，这样 Codex 与 Claude Code 都会稳定加载同一套规则。自然语言自动选择取决于当前模型和运行模式，不作为可靠调用方式。
+两端都可以继续使用这样的任务描述：
+
+```text
+检查这段 Discussion 的因果、泛化和创新性主张；给我 Before/After 修改对照。
+```
+
+Codex 使用 `$paper-refine`；通过 Claude Code 插件安装时使用
+`/paper-refine:paper-refine`。两者不是同一种调用语法。自然语言自动选择
+取决于当前模型和运行模式，不作为可靠的安装验证方式。
 
 ## 两种工作模式
 
@@ -142,6 +151,7 @@ paper-refine/
 - [Paper Polish Workflow](https://github.com/Lylll9436/Paper-Polish-Workflow-skill)
 - [Nature-Paper-Skills](https://github.com/Boom5426/Nature-Paper-Skills)
 - [Academic Writing Agents](https://github.com/andrehuang/academic-writing-agents)
+- [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills)
 - [RE-paper-writing](https://github.com/Research-Equality/RE-paper-writing)
 
 ## License

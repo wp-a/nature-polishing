@@ -721,8 +721,18 @@ git push origin main
 ```
 
 Wait for the pushed `main` workflow to finish successfully before renaming or
-tagging. Use `gh run list --repo wp-a/nature-polishing --branch main --limit 1`
-to obtain the run and `gh run watch RUN_ID --exit-status` to enforce the gate.
+tagging. Resolve the exact pushed commit instead of assuming the newest run is
+the correct one:
+
+```bash
+COMMIT_SHA="$(git rev-parse HEAD)"
+gh run list --repo wp-a/nature-polishing \
+  --workflow CI --event push --branch main --commit "$COMMIT_SHA" \
+  --limit 1 --json databaseId,headSha,status,conclusion
+```
+
+Verify that the returned `headSha` is exactly `"$COMMIT_SHA"`, then pass that
+run's `databaseId` to `gh run watch RUN_ID --exit-status` to enforce the gate.
 
 **Step 3: Rename and update discovery metadata**
 
@@ -748,8 +758,16 @@ git tag -a v0.1.0 -m "PaperRefine 0.1.0"
 git push origin v0.1.0
 ```
 
-The CI workflow includes `v*` tag pushes. Obtain the tag run with
-`gh run list --repo wp-a/paper-refine --branch v0.1.0 --limit 1` and wait with
+The CI workflow includes `v*` tag pushes. Obtain the tag run for the exact tagged
+commit with:
+
+```bash
+gh run list --repo wp-a/paper-refine \
+  --workflow CI --event push --branch v0.1.0 --commit "$COMMIT_SHA" \
+  --limit 1 --json databaseId,headSha,status,conclusion
+```
+
+Verify that `headSha` is exactly `"$COMMIT_SHA"`, then wait with
 `gh run watch RUN_ID --exit-status`. Do not create the GitHub Release unless the
 tag run succeeds.
 

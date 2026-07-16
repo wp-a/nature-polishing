@@ -70,12 +70,16 @@ def test_minimal_safe_revision_does_not_invent_plausible_limitations() -> None:
         "bias types",
         "study structure",
         "future study designs",
-        "`confounding`",
-        "`reverse causation`",
-        "`single cohort`",
-        "`prospective studies`",
     ):
         assert phrase in text
+    for priming_example in (
+        "`confounding`",
+        "`reverse causation`",
+        "`selection bias`",
+        "`prospective studies`",
+        "`interventional studies`",
+    ):
+        assert priming_example not in text
     for phrase in (
         "all output sections",
         "specific new experiments",
@@ -83,5 +87,33 @@ def test_minimal_safe_revision_does_not_invent_plausible_limitations() -> None:
         "does not imply `one cohort`",
         "must start with `### Refined text`",
         "does not establish generalization to all populations",
+        "the supplied text does not establish the mechanism",
+        "Do not present hypothetical alternatives or limitations absent from the source as facts",
+        "Explain only changes that appear in the delivered revision",
+        "Do not prescribe new evidence collection, study designs, or validation approaches",
+        "Do not name examples of evidence forms, analyses, or study designs",
     ):
         assert phrase in text
+
+
+def test_revision_prioritizes_high_risk_claims_and_cars_structure() -> None:
+    skill = " ".join(SKILL.read_text(encoding="utf-8").split())
+    guide = " ".join(
+        (ROOT / "references/section-revision-guides.md")
+        .read_text(encoding="utf-8")
+        .split()
+    )
+    for phrase in (
+        "Risk triage",
+        "causal, mechanistic, novelty, generalization, and performance claims",
+        "title, abstract conclusion, and contribution statements",
+    ):
+        assert phrase in skill
+    for phrase in (
+        "CARS",
+        "Establish the territory",
+        "Establish the niche",
+        "Occupy the niche",
+        "contribution-evidence map",
+    ):
+        assert phrase in guide

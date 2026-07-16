@@ -28,6 +28,7 @@ PaperRefine protects numbers, citations, terms, comparison directions, and quali
 ## What makes it different
 
 - **Logic before wording:** repair paragraph roles and argument order before sentence polish.
+- **Risk first:** inspect titles, abstract conclusions, contribution statements, and causal, mechanistic, generalization, novelty, or performance claims before routine grammar.
 - **Claim-safe revision:** distinguish observation, association, prediction, causality, mechanism, novelty, and generalization.
 - **Chinese-to-English workflow:** rebuild information order instead of translating clause by clause.
 - **Auditable changes:** produce a Before/After ledger with `safe` and `author-check` decisions.
@@ -53,17 +54,21 @@ See the [installation guide](docs/installation.md) for global and project-local 
 
 ## Try it
 
+### Codex
+
 ```text
 Use $paper-refine to polish this Results paragraph. Preserve every number, citation, qualifier, and LaTeX command. Explain material changes briefly.
 ```
 
-```text
-Use $paper-refine to translate and revise this Chinese Discussion paragraph into rigorous academic English without adding evidence or mechanisms.
-```
+### Claude Code plugin
 
 ```text
-Use $paper-refine to check this existing abstract for causal, generalization, and novelty overclaims. Show a Before/After change ledger.
+/paper-refine:paper-refine Translate and revise this Chinese Discussion paragraph into rigorous academic English without adding evidence or mechanisms.
 ```
+
+Codex uses `$paper-refine`; the installed Claude Code plugin uses
+`/paper-refine:paper-refine`. Natural-language discovery may vary by model and
+runtime, so it is not the installation check.
 
 ## Modes and output
 

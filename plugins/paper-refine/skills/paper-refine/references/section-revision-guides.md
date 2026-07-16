@@ -14,6 +14,8 @@ Check:
 
 - Does it name the actual subject rather than `A study of ...`?
 - Does a causal or superlative term exceed the evidence?
+- Does it expose the research task, object or relationship, and setting without
+  stacking fashionable but unsupported adjectives?
 - Can unnecessary method detail be removed without losing discoverability?
 
 ## Abstract
@@ -34,11 +36,23 @@ Check:
 The Introduction should move from the relevant context to the unresolved issue,
 explain why that issue matters, and state what the present study examines.
 
+Use the CARS sequence as a diagnostic, not a sentence template:
+
+1. **Establish the territory**: define the specific research area and why the
+   problem matters.
+2. **Establish the niche**: state a bounded, verifiable gap under named
+   conditions rather than a generic claim that existing methods are limited.
+3. **Occupy the niche**: show how the present study addresses that gap without
+   announcing results or contributions that the supplied evidence cannot
+   support.
+
 Check:
 
 - Does background lead to one defensible gap?
 - Is prior work represented fairly rather than flattened into a weak baseline?
 - Does the study aim match the later evidence?
+- Does a private contribution-evidence map show support for every contribution
+  announced in the Introduction?
 - Are detailed results kept out unless the venue expects an explicit preview?
 
 ## Methods

@@ -6,9 +6,12 @@ As shown in Fig.~\ref{fig:main}, the response reached 95\% ($p < 0.05$), a stati
 
 ### Why it is better
 
-- 删除了 "we can clearly see that" 这类空洞的元话语，让句子直接陈述结果，符合学术客观语气。
+- 删除了 "we can clearly see that" 这类元话语和主观词 "clearly"，让句子直接陈述结果，符合学术写作的客观语气。
 - "got to" 改为 "reached"，用词更正式、准确。
-- 将 "this very significant result" 调整为 "a statistically significant result"：去掉了程度副词 "very"（统计显著性由 $p < 0.05$ 判定，不宜用 "very" 修饰强化），并明确为 "statistically significant"，使表述与所给证据相匹配，避免夸大。
-- 用同位语 "a ... result consistent with ..." 合并小句，句子更紧凑连贯。
+- 将 "this very significant result" 改为 "a statistically significant result"：统计显著性在给定阈值下是二元判定，"very significant" 属于强度夸大；此处收窄为与所给证据（$p < 0.05$）相符的表述，未增减任何主张。
+- 把并列长句压缩为 "..., a ... result consistent with ..." 的同位结构，信息更紧凑，逻辑衔接更顺。
+- 完整保留了 `Fig.~\ref{fig:main}`、`95\%`、`($p < 0.05$)`、`Smith et al.~\cite{smith2025}` 及全部 `~` 硬空格与转义。
 
-所有命令、key、公式与转义均原样保留：`Fig.~\ref{fig:main}`、`95\%`、`($p < 0.05$)`、`Smith et al.~\cite{smith2025}`（含 `~` 不换行空格）未作改动。
+### Author checks
+
+- "response" 指代什么量（响应率、响应幅度或其他指标）在本句中并不明确。请确认原文语境中该词的准确所指，必要时替换为更具体的术语，以免读者误解 95\% 的含义。

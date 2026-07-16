@@ -68,7 +68,7 @@ Date: 2026-07-16
 
 ### Installation smoke tests
 
-Three isolated filesystem checks passed:
+Four isolated installation checks passed:
 
 1. A direct Codex Skill copy containing only `SKILL.md` and `references/`
    resolved all six conditional references relative to the installed Skill.
@@ -91,8 +91,11 @@ WebSocket retries, fell back to HTTP, and timed out for both the no-Skill and
 installed-Skill attempts. These failed attempts produced no output and are not
 scored.
 
-Claude Code CLI `2.1.205` successfully ran four cases with the local plugin and
-reported model `claude-fable-5`:
+Claude Code successfully ran four cases with a temporary HOME and workspace.
+Only sanitized user-level authentication/model settings were copied;
+project/local settings, other user Skills/plugins, memory, and MCP servers were
+excluded. The built-in `Skill` loader was the only enabled tool. The generated
+per-case metadata records the exact CLI version and model:
 
 1. Explicit claim calibration narrowed observational causality and universal
    generalization without adding confounding, cohort structure, or future study
@@ -104,15 +107,23 @@ reported model `claude-fable-5`:
 4. A natural-language near miss requesting full-paper drafting, literature
    search, reviewer response, and PPT did not return the PaperRefine contract.
 
-The first claim-calibration runs failed because they added common but unstated
-methodological limitations. Those failures drove stricter all-output evidence
-boundaries; only the first passing rerun is committed as the scored result.
+Early claim-calibration runs added common but unstated methodological
+limitations. Those failures drove a stricter evidence boundary and a
+whole-output grader: unstated limitations, evidence forms, analyses, and study
+designs are rejected in `Refined text`, explanations, and author checks alike.
+Claim-calibration semantics are also checked inside `Refined text`, so safe
+keywords elsewhere cannot mask an unsafe rewrite. The committed files are the
+final isolated run after those criteria and the Skill contract were fixed.
 
-Raw outputs and run metadata are stored under
-`evals/results/2026-07-16/`. `scripts/grade_forward_eval.py` reports `4/4`
-passing and is run in CI. Mutation tests verify that the grader fails for a
-missing protected token, forbidden invented content, and an unexpected
-PaperRefine contract on the near miss.
+Raw outputs and generated run metadata are stored under
+`evals/results/2026-07-16/`. `scripts/grade_forward_eval.py` verifies the
+behavioral criteria plus prompt, output, and loaded Skill-bundle hashes. Run
+metadata records the names, but never the values, of sanitized user-setting and
+process environment variables. The grader reports `4/4` passing and is run in
+CI. Mutation tests verify that it fails for missing protected tokens, invented
+content anywhere in the response, unsafe claim semantics, unexpected
+PaperRefine routing, unsafe or colliding paths, leaked environment keys, and
+tampered metadata.
 
 To regenerate model outputs deliberately:
 

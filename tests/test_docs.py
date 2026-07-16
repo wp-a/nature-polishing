@@ -23,10 +23,12 @@ def test_chinese_readme_proves_value_and_installability() -> None:
         "Claude Code",
         "不会改动你的科学事实",
         "wp-a/paper-refine",
+        "高风险优先",
     ):
         assert phrase in readme
     assert readme.index("Before") < readme.index("## 安装")
-    assert "使用 $paper-refine" in readme
+    assert "$paper-refine" in readme
+    assert "/paper-refine:paper-refine" in readme
     assert "即可自动触发" not in readme
 
 
@@ -43,6 +45,8 @@ def test_english_readme_covers_the_same_product() -> None:
     ):
         assert phrase in readme
     assert "Use $paper-refine" in readme
+    assert "/paper-refine:paper-refine" in readme
+    assert "Risk first" in readme
 
 
 def test_installation_docs_cover_both_platforms_and_migration() -> None:
@@ -56,6 +60,8 @@ def test_installation_docs_cover_both_platforms_and_migration() -> None:
         "更新",
         "卸载",
         "验证",
+        "$paper-refine",
+        "/paper-refine:paper-refine",
     ):
         assert phrase in text
     for command in (
@@ -75,6 +81,8 @@ def test_release_and_maintenance_docs_exist() -> None:
         "pytest",
     ):
         assert command in maintenance
+    assert "保留分歧" in maintenance
+    assert "不得简单平均" in maintenance
     assert (ROOT / "CONTRIBUTING.md").is_file()
 
 

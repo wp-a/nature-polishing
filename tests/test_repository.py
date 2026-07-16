@@ -32,3 +32,15 @@ def test_ci_runs_the_complete_repository_gate() -> None:
     assert '"3.12"' in workflow
     assert "tags:" in workflow
     assert '"v*"' in workflow
+
+
+def test_release_plan_waits_for_the_exact_commit() -> None:
+    plan = (ROOT / "docs/plans/2026-07-16-paper-refine-implementation.md").read_text(
+        encoding="utf-8"
+    )
+    maintenance = (ROOT / "docs/maintenance.md").read_text(encoding="utf-8")
+    assert 'COMMIT_SHA="$(git rev-parse HEAD)"' in plan
+    assert '--commit "$COMMIT_SHA"' in plan
+    assert '"$COMMIT_SHA"' in plan
+    assert "附注版本标签" in maintenance
+    assert "签名版本标签" not in maintenance

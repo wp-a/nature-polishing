@@ -24,7 +24,15 @@ claude plugin marketplace add wp-a/paper-refine
 claude plugin install paper-refine@paper-refine
 ```
 
-在 Claude Code 中推荐显式输入 `使用 $paper-refine ...`。自然语言是否自动选择 Skill 取决于模型和运行模式，不应作为安装验证标准。
+安装为 Claude Code 插件后，使用插件命名空间显式调用：
+
+```text
+/paper-refine:paper-refine 润色这段英文论文，保留所有数字和引用。
+```
+
+Codex 的 `$paper-refine` 与 Claude Code 插件的
+`/paper-refine:paper-refine` 是两套平台原生语法。自然语言是否自动选择
+Skill 取决于模型和运行模式，不应作为安装验证标准。
 
 ## Codex 手动 Skill 安装
 
@@ -58,6 +66,8 @@ cp -R /path/to/paper-refine/references/. .claude/skills/paper-refine/references/
 ```
 
 项目内目标目录是 `.claude/skills/paper-refine`。不要只复制 `SKILL.md`，否则六份按需参考无法加载。
+
+手动安装到 `~/.claude/skills` 或 `.claude/skills` 时，Skill 不带插件命名空间，使用 `/paper-refine` 调用。
 
 ## 从 nature-polishing 迁移
 

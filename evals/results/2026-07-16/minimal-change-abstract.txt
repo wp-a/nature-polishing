@@ -4,7 +4,8 @@ We evaluated the association between X and Y in 1,204 participants. X was associ
 
 ### Why it is better
 
-- 这段文字已达到发表水准，因此保持原样：三句分别承担目的、结果、局限，结构完整，无需重排。
-- 声明强度与证据匹配得当（"association"、"associated with"、"modest increase" 均未越界为因果或普适结论），任何"提升新颖性"的改写都会有夸大风险，故不改。
-- 数字（1,204）、比较方向（X→Y 的增加）、限定语（"after adjustment for prespecified covariates"）和作者自陈的局限（"require validation in independent cohorts"）都需原样保留，无可精简之处。
-- 未做同义词替换，因为现有措辞简洁准确，替换只会带来无价值的改动。
+- 这段摘要在证据校准上已经很稳妥，故基本保持原样：`association`（而非因果）、`modest increase`（限定幅度）、`after adjustment for prespecified covariates`（如实说明分析）、`require validation in independent cohorts`（恰当的边界声明）都与证据强度相符，无需改动。
+- 未做同义词替换或句式重排——这类改动只会打乱作者原有的节奏与语气，却不增加清晰度，属于“为改而改”。
+- 数字（1,204）、变量（X、Y）、比较方向（X 关联 Y 的增加）和不确定性表述均完整保留。
+
+（说明：按要求仅在确有必要时修改；此处判断为无必要改动，因此原文即为最佳交付版本。若你希望我进一步收紧或调整某一处措辞，请指出具体关注点。）

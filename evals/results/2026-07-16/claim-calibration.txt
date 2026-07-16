@@ -1,15 +1,16 @@
 ### Refined text
 
-In this retrospective observational study, we found that X was significantly associated with Y. Because the study is observational, this association does not establish that X directly causes Y, and the underlying mechanism remains to be determined. The extent to which the finding generalizes across populations also cannot be resolved from these data.
+In this retrospective observational study, X was significantly associated with Y. This association does not by itself demonstrate that X directly causes Y, and it does not establish the underlying mechanism or that the relationship extends to all populations.
 
 ### Why it is better
 
-- 把“证明 X 直接导致 Y”降级为“显著相关”，因为回顾性观察研究只能支持关联，不能确立直接因果。
-- 删除了无依据的“机制”结论，改为“机制有待确定”，避免超出原文提供的证据。
-- 把“适用于所有人群”改为“跨人群的可推广性无法由本数据判定”，纠正了原文的普适化过度声明。
-- 明确以“observational”这一原文既有设计作为限定因果的依据，未引入任何新的偏倚类型、混杂因素或研究设计。
+- 将"证明 X 直接导致 Y"从因果断言下调为与所观察设计相符的"显著关联"，不再把观察性结果表述为因果证据。
+- 移除了原文对"机制"和"适用于所有人群"的未获支持的普适性主张，使结论强度不超过所述证据。
+- 保留了核心事实（回顾性观察研究、X 与 Y、显著关联）、比较方向与研究设计，仅调整表述强度，未增删任何事实。
+- 采用清晰、克制的学术英语，符合 Discussion 段落陈述发现与其边界的功能。
 
 ### Author checks
 
-- 原文提到“机制”，但未提供任何机制证据。请确认稿件他处是否已有机制数据；若无，请保留“机制有待确定”的表述。
-- 如你确有针对特定人群或多队列的推广性证据，请提供，以便把可推广性表述校准到实际证据范围。
+- 原文之外是否存在可支持"X 直接导致 Y"这一因果结论的依据？
+- 是否存在可支持所述机制成立的依据？
+- 是否存在可支持将该关系推广到所有人群的依据？

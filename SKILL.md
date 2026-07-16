@@ -25,13 +25,15 @@ auditable.
 - A source saying `one study` does not imply `one cohort`, one dataset, or one
   population. Describe missing support as “the supplied text does not provide
   it”; do not convert absence in the input into a fact about the study.
-- Forbidden example: if the source says only “retrospective observational”, do
-  not add `confounding`, `reverse causation`, `selection bias`, `single cohort`,
-  `prospective studies`, or `interventional studies` anywhere in the response.
-  Use only the stated design to say that direct causation is not established.
+- If the source states only a study design, use only that stated design to
+  calibrate the claim. Do not present hypothetical alternatives or limitations
+  absent from the source as facts, recommendations, or required author actions.
 - For an unsupported universal claim, prefer “the supplied text does not
   establish generalization to all populations.” Do not describe the number or
   composition of studied populations unless the source defines them.
+- For an unsupported mechanism claim, write “the supplied text does not
+  establish the mechanism.” Do not turn missing passage-level support into the
+  global claim that a mechanism is unknown or remains to be determined.
 - Never upgrade association to causation, partial evidence to proof, one cohort
   to universal generalization, or a proposed application to an achieved result.
 - Do not silently resolve ambiguous scientific meaning. Preserve the wording or
@@ -62,6 +64,11 @@ only when the user supplies that venue or its current instructions.
 
 Run one direct pass without pausing when the text and goal are clear:
 
+Run **Risk triage** before broad style editing. Inspect causal, mechanistic,
+novelty, generalization, and performance claims first, especially in the title,
+abstract conclusion, and contribution statements. Then address structure and
+prose in proportion to their effect on meaning.
+
 1. **Protect** facts, numbers, comparisons, qualifiers, technical terms,
    citation anchors, and format-sensitive tokens.
 2. **Diagnose** only the issues that materially affect meaning, logic, clarity,
@@ -81,9 +88,9 @@ For longer or structurally unstable text, use six explicit stages:
 1. **Protect**: build a private ledger of facts, numbers, variables, named
    entities, citations, qualifiers, scope conditions, terminology, and syntax
    that must survive revision.
-2. **Diagnose**: identify the section goal, the job of each paragraph, logic
-   breaks, duplicated points, missing bridges, and sentences carrying multiple
-   incompatible jobs.
+2. **Diagnose**: triage high-risk claims and locations first, then identify the
+   section goal, the job of each paragraph, logic breaks, duplicated points,
+   missing bridges, and sentences carrying multiple incompatible jobs.
 3. **Calibrate**: map important claims to the evidence visible in the supplied
    text. Separate observation, association, prediction, causation, mechanism,
    novelty, and generalization.
@@ -140,13 +147,17 @@ to preserve LaTeX or the user requested one.
 
 Give no more than 3-5 concise bullets. For Chinese-speaking users, explain in
 Chinese by default. Tie each point to a real change in logic, claim strength,
-information order, clarity, grammar, concision, or rhythm.
+information order, clarity, grammar, concision, or rhythm. Explain only changes
+that appear in the delivered revision; do not list ideas that were excluded.
 
 ### Author checks
 
 Include this section only when the author must verify evidence, terminology,
 citations, priority, scope, or ambiguous scientific meaning. State the exact
-question; do not hide it in general advice.
+question; do not hide it in general advice. Ask whether support exists without
+inventing its form. Do not prescribe new evidence collection, study designs, or
+validation approaches absent from the source. Do not name examples of evidence
+forms, analyses, or study designs that the source does not supply.
 
 If the user asks for final wording only, return only `Refined text`. If the user
 asks for detailed comparison, use the change ledger instead of a generic list
