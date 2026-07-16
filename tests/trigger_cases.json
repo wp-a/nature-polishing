@@ -1,0 +1,146 @@
+[
+  {
+    "id": "zh-polish-paragraph",
+    "query": "润色这段英文论文，保留所有数字和引用",
+    "should_trigger": true,
+    "category": "polish"
+  },
+  {
+    "id": "en-polish-results",
+    "query": "Polish this Results paragraph without changing the findings.",
+    "should_trigger": true,
+    "category": "polish"
+  },
+  {
+    "id": "zh-translate-results",
+    "query": "把这段中文结果翻译并改写成严谨的学术英文",
+    "should_trigger": true,
+    "category": "translation"
+  },
+  {
+    "id": "en-restructure-introduction",
+    "query": "Restructure this existing introduction so the research gap is clearer.",
+    "should_trigger": true,
+    "category": "logic-revision"
+  },
+  {
+    "id": "zh-overclaim-discussion",
+    "query": "检查并修改这段 Discussion 中的过度推断",
+    "should_trigger": true,
+    "category": "claim-calibration"
+  },
+  {
+    "id": "en-causality-check",
+    "query": "Revise this paragraph so its causal language matches observational evidence.",
+    "should_trigger": true,
+    "category": "claim-calibration"
+  },
+  {
+    "id": "zh-abstract-natural",
+    "query": "让这个已有摘要更自然，但不要为了润色强行改写",
+    "should_trigger": true,
+    "category": "abstract"
+  },
+  {
+    "id": "en-methods-clarity",
+    "query": "Improve the clarity of this Methods section without adding protocol details.",
+    "should_trigger": true,
+    "category": "methods"
+  },
+  {
+    "id": "zh-title-refine",
+    "query": "根据现有论文内容精炼这个英文标题，不要夸大创新性",
+    "should_trigger": true,
+    "category": "title"
+  },
+  {
+    "id": "en-legend-revise",
+    "query": "Revise this existing scientific figure legend for clarity and accuracy.",
+    "should_trigger": true,
+    "category": "figure-legend"
+  },
+  {
+    "id": "zh-latex-preserve",
+    "query": "润色这段 LaTeX 论文正文，完整保留公式、引用键和标签",
+    "should_trigger": true,
+    "category": "latex"
+  },
+  {
+    "id": "en-change-ledger",
+    "query": "Refine this manuscript paragraph and show a before/after change ledger.",
+    "should_trigger": true,
+    "category": "tracked-revision"
+  },
+  {
+    "id": "near-miss-full-paper",
+    "query": "从零帮我写一篇完整论文",
+    "should_trigger": false,
+    "category": "full-drafting"
+  },
+  {
+    "id": "near-miss-new-introduction",
+    "query": "Write an introduction from scratch from these experiment notes.",
+    "should_trigger": false,
+    "category": "full-drafting"
+  },
+  {
+    "id": "near-miss-literature-search",
+    "query": "搜索十篇关于单细胞测序的最新论文",
+    "should_trigger": false,
+    "category": "literature-search"
+  },
+  {
+    "id": "near-miss-citation-discovery",
+    "query": "Find citations that support every sentence in this paragraph.",
+    "should_trigger": false,
+    "category": "citation-discovery"
+  },
+  {
+    "id": "near-miss-peer-review",
+    "query": "模拟审稿人评审我的整篇论文并给出分数",
+    "should_trigger": false,
+    "category": "peer-review"
+  },
+  {
+    "id": "near-miss-reviewer-response",
+    "query": "Draft a point-by-point response to Reviewer 2.",
+    "should_trigger": false,
+    "category": "reviewer-response"
+  },
+  {
+    "id": "near-miss-paper-ppt",
+    "query": "把这篇论文做成中文组会 PPT",
+    "should_trigger": false,
+    "category": "presentation"
+  },
+  {
+    "id": "near-miss-general-translation",
+    "query": "把这封旅游投诉信翻译成英文",
+    "should_trigger": false,
+    "category": "general-translation"
+  },
+  {
+    "id": "near-miss-data-analysis",
+    "query": "分析这个 CSV 并计算回归模型",
+    "should_trigger": false,
+    "category": "data-analysis"
+  },
+  {
+    "id": "near-miss-scientific-figure",
+    "query": "根据数据绘制一张 Nature 风格科研图",
+    "should_trigger": false,
+    "category": "figure-authoring"
+  },
+  {
+    "id": "near-miss-reviewer-letter",
+    "query": "Write a cover letter for my journal submission.",
+    "should_trigger": false,
+    "category": "submission-document"
+  },
+  {
+    "id": "near-miss-reference-format",
+    "query": "Convert these references from RIS to BibTeX.",
+    "should_trigger": false,
+    "category": "reference-management"
+  }
+]
