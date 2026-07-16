@@ -30,6 +30,7 @@ def test_ci_runs_the_complete_repository_gate() -> None:
         assert command in workflow
     assert '"3.10"' in workflow
     assert '"3.12"' in workflow
+    assert "cache-dependency-path: requirements-dev.txt" in workflow
     assert "tags:" in workflow
     assert '"v*"' in workflow
 
