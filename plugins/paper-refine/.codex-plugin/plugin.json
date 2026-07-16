@@ -1,0 +1,38 @@
+{
+  "name": "paper-refine",
+  "version": "0.1.0",
+  "description": "中文优先的学术论文润色与逻辑重构 Skill，修改可解释，科学事实不乱改。",
+  "author": {
+    "name": "wp-a",
+    "url": "https://github.com/wp-a"
+  },
+  "homepage": "https://github.com/wp-a/paper-refine",
+  "repository": "https://github.com/wp-a/paper-refine",
+  "license": "MIT",
+  "keywords": [
+    "academic-writing",
+    "paper-polishing",
+    "manuscript-editing",
+    "chinese-to-english"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PaperRefine",
+    "shortDescription": "让已有论文逻辑更清楚、主张更稳、英文更自然",
+    "longDescription": "润色、重构或翻译已有学术稿件，保护数字、引用、术语和证据边界，并提供可核对的中文修改理由。",
+    "developerName": "wp-a",
+    "category": "Research",
+    "capabilities": [
+      "Academic editing",
+      "Claim calibration",
+      "Chinese-to-English revision",
+      "LaTeX preservation"
+    ],
+    "websiteURL": "https://github.com/wp-a/paper-refine",
+    "defaultPrompt": [
+      "使用 PaperRefine 润色这段英文论文，保留所有数字、引用和限定条件。",
+      "使用 PaperRefine 把这段中文研究草稿改成严谨、自然的学术英文。",
+      "使用 PaperRefine 检查这段 Discussion 的因果、泛化和过度主张。"
+    ]
+  }
+}

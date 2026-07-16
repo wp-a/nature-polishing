@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "paper-refine",
+  "version": "0.1.0",
+  "description": "润色、重构或翻译已有论文稿件，保护科学事实并解释关键修改。",
+  "author": {
+    "name": "wp-a",
+    "url": "https://github.com/wp-a"
+  },
+  "homepage": "https://github.com/wp-a/paper-refine",
+  "repository": "https://github.com/wp-a/paper-refine",
+  "license": "MIT",
+  "keywords": [
+    "academic-writing",
+    "paper-polishing",
+    "manuscript-editing",
+    "chinese-to-english"
+  ]
+}

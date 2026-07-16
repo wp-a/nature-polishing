@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "paper-refine",
+  "description": "PaperRefine 的 Claude Code 插件目录。",
+  "owner": {
+    "name": "wp-a"
+  },
+  "plugins": [
+    {
+      "name": "paper-refine",
+      "version": "0.1.0",
+      "description": "润色、重构或翻译已有论文稿件，保护科学事实并解释关键修改。",
+      "author": {
+        "name": "wp-a"
+      },
+      "source": "./plugins/paper-refine",
+      "category": "productivity",
+      "homepage": "https://github.com/wp-a/paper-refine"
+    }
+  ]
+}
