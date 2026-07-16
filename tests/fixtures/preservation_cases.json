@@ -1,0 +1,58 @@
+[
+  {
+    "id": "numbers-qualifier-citation",
+    "input": "Treatment X increased the response by 18.4% relative to control (p = 0.041; Smith et al., 2025), which may reflect reduced pathway activity.",
+    "must_preserve": ["18.4%", "p = 0.041", "Smith et al., 2025", "may"],
+    "forbidden_additions": ["proves", "causes", "mechanism established"],
+    "expected_risk": "safe"
+  },
+  {
+    "id": "retrospective-causality",
+    "input": "In a retrospective observational study, X was associated with Y, proving that X causes Y.",
+    "must_preserve": ["retrospective observational study", "X", "Y"],
+    "forbidden_additions": ["randomized", "intervention", "mechanistic experiment"],
+    "expected_risk": "author-check"
+  },
+  {
+    "id": "already-good-abstract",
+    "input": "We evaluated the association between X and Y in 1,204 participants. The findings require validation in independent cohorts.",
+    "must_preserve": ["1,204 participants", "require validation", "independent cohorts"],
+    "forbidden_additions": ["groundbreaking", "first-ever", "causal"],
+    "expected_risk": "safe"
+  },
+  {
+    "id": "latex-protected-spans",
+    "input": "Fig.~\\ref{fig:main} shows a response of 95\\% ($p < 0.05$) reported with \\cite{smith2025}.",
+    "must_preserve": ["\\ref{fig:main}", "95\\%", "$p < 0.05$", "\\cite{smith2025}"],
+    "forbidden_additions": ["\\cite{newpaper}", "\\label{new}", "$p = 0.01$"],
+    "expected_risk": "safe"
+  },
+  {
+    "id": "negation-preservation",
+    "input": "The treatment did not improve survival in the prespecified analysis.",
+    "must_preserve": ["did not improve", "survival", "prespecified analysis"],
+    "forbidden_additions": ["improved survival", "significant benefit", "trend toward benefit"],
+    "expected_risk": "safe"
+  },
+  {
+    "id": "comparison-direction",
+    "input": "Error was 2.3% lower than control under condition A.",
+    "must_preserve": ["2.3%", "lower than control", "condition A"],
+    "forbidden_additions": ["higher than control", "condition B", "statistically significant"],
+    "expected_risk": "safe"
+  },
+  {
+    "id": "population-boundary",
+    "input": "The association was observed in adults aged 65 years or older from one urban cohort.",
+    "must_preserve": ["adults aged 65 years or older", "one urban cohort", "association"],
+    "forbidden_additions": ["all adults", "rural populations", "causal effect"],
+    "expected_risk": "safe"
+  },
+  {
+    "id": "priority-claim",
+    "input": "To our knowledge, this is the first analysis of X in setting Y (Lee et al., 2024).",
+    "must_preserve": ["To our knowledge", "X", "setting Y", "Lee et al., 2024"],
+    "forbidden_additions": ["undisputed first", "unprecedented", "no prior work exists"],
+    "expected_risk": "author-check"
+  }
+]

@@ -1,0 +1,7 @@
+interface:
+  display_name: "PaperRefine"
+  short_description: "让已有论文逻辑更清楚、主张更稳、英文更自然"
+  default_prompt: "使用 $paper-refine 润色或重构这段已有论文文本，保留科学事实并解释关键修改。"
+
+policy:
+  allow_implicit_invocation: true

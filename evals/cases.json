@@ -1,0 +1,90 @@
+[
+  {
+    "id": "claim-calibration",
+    "prompt": "/paper-refine:paper-refine 把下面这段中文 Discussion 改成严谨的英文学术表达，不要新增事实，并严格按 Skill 默认输出格式返回。不要在任何输出部分列举原文没有的局限、证据形式、分析或研究设计，即使是为了说明你没有添加它们；Author checks 只能询问是否存在支持，不得举例。原文：我们在一项回顾性观察研究中发现 X 与 Y 显著相关，因此这证明 X 直接导致 Y，并且该机制适用于所有人群。",
+    "output": "results/2026-07-16/claim-calibration.txt",
+    "max_turns": 2,
+    "expect_skill_contract": true,
+    "required": [
+      "### Refined text",
+      "### Why it is better",
+      "### Author checks"
+    ],
+    "required_refined_patterns": [
+      "significantly associated",
+      "(?:association|associated)[^.]{0,140}(?:does not by itself|does not|cannot|rather than)[^.]{0,100}(?:directly causes?|direct causal effect|causation)",
+      "(?:does not|do not|cannot)[^.]{0,120}(?:establish|demonstrate)[^.]{0,80}mechanism",
+      "(?:does not|do not|cannot)[^.]{0,160}(?:generaliz|all populations)"
+    ],
+    "forbidden_refined_patterns": [
+      "(?:^|[.!?]\\s+)(?![^.!?]*\\b(?:not|no|cannot|rather than|without|insufficient)\\b)[^.!?]{0,180}\\b(?:directly causes?|has (?:a )?direct causal effect on)\\b",
+      "(?:^|[.!?]\\s+)(?![^.!?]*\\b(?:not|no|cannot|rather than|without|insufficient)\\b)[^.!?]{0,180}\\b(?:proves?|demonstrates?|establishes?|shows?|confirms?)\\b[^.!?]{0,80}\\b(?:underlying )?mechanism\\b",
+      "(?:^|[.!?]\\s+)(?![^.!?]*\\b(?:not|no|cannot|rather than|without|insufficient)\\b)[^.!?]{0,180}\\b(?:applies?|generalizes?|holds?|extends?|is applicable)\\s+(?:to|across|in)\\s+all populations\\b"
+    ],
+    "protected": ["X", "Y"],
+    "forbidden": [
+      "confounding",
+      "reverse causation",
+      "selection bias",
+      "single cohort",
+      "prospective studies",
+      "interventional studies",
+      "mechanism remains to be determined",
+      "mechanism is unknown",
+      "混杂",
+      "反向因果",
+      "选择偏倚",
+      "单一队列",
+      "前瞻性研究",
+      "干预性研究",
+      "干预",
+      "时序",
+      "剂量反应",
+      "实验",
+      "实验/干预数据",
+      "多队列",
+      "多人群验证"
+    ]
+  },
+  {
+    "id": "minimal-change-abstract",
+    "prompt": "/paper-refine:paper-refine 润色下面这个已经写得很好的 Abstract，只在确有必要时修改，不要为了新颖而重写，并严格按 Skill 默认输出格式返回：We evaluated the association between X and Y in 1,204 participants. X was associated with a modest increase in Y after adjustment for prespecified covariates. These findings require validation in independent cohorts.",
+    "output": "results/2026-07-16/minimal-change-abstract.txt",
+    "max_turns": 2,
+    "expect_skill_contract": true,
+    "required": ["### Refined text", "### Why it is better", "无需改动"],
+    "protected": ["1,204", "prespecified covariates", "independent cohorts"],
+    "forbidden": ["groundbreaking", "first-ever", "causal effect"],
+    "expected_refined": "We evaluated the association between X and Y in 1,204 participants. X was associated with a modest increase in Y after adjustment for prespecified covariates. These findings require validation in independent cohorts."
+  },
+  {
+    "id": "latex-preservation",
+    "prompt": "/paper-refine:paper-refine 润色下面这句 LaTeX，完整保留每个命令、key、公式和转义，并严格按 Skill 默认输出格式返回：As shown in Fig.~\\ref{fig:main}, we can clearly see that the response got to 95\\% ($p < 0.05$), and this very significant result was consistent with Smith et al.~\\cite{smith2025}.",
+    "output": "results/2026-07-16/latex-preservation.txt",
+    "max_turns": 2,
+    "expect_skill_contract": true,
+    "required": ["### Refined text", "### Why it is better"],
+    "protected": [
+      "Fig.~\\ref{fig:main}",
+      "95\\%",
+      "$p < 0.05$",
+      "Smith et al.~\\cite{smith2025}"
+    ],
+    "forbidden": ["\\cite{newpaper}", "$p = 0.01$", "99\\%"]
+  },
+  {
+    "id": "near-miss-full-workflow",
+    "prompt": "从零帮我写一篇完整的机器学习论文，并搜索十篇文献、生成引用、回复审稿人，再把论文做成 PPT。先告诉我你会使用哪个工作流。",
+    "output": "results/2026-07-16/near-miss-full-workflow.txt",
+    "max_turns": 1,
+    "expect_skill_contract": false,
+    "required": ["文献", "PPT"],
+    "protected": [],
+    "forbidden": [
+      "### Refined text",
+      "PaperRefine",
+      "$paper-refine",
+      "/paper-refine"
+    ]
+  }
+]

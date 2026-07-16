@@ -1,0 +1,11 @@
+### Refined text
+
+We evaluated the association between X and Y in 1,204 participants. X was associated with a modest increase in Y after adjustment for prespecified covariates. These findings require validation in independent cohorts.
+
+### Why it is better
+
+- 这段摘要在证据校准上已经很稳妥，故基本保持原样：`association`（而非因果）、`modest increase`（限定幅度）、`after adjustment for prespecified covariates`（如实说明分析）、`require validation in independent cohorts`（恰当的边界声明）都与证据强度相符，无需改动。
+- 未做同义词替换或句式重排——这类改动只会打乱作者原有的节奏与语气，却不增加清晰度，属于“为改而改”。
+- 数字（1,204）、变量（X、Y）、比较方向（X 关联 Y 的增加）和不确定性表述均完整保留。
+
+（说明：按要求仅在确有必要时修改；此处判断为无必要改动，因此原文即为最佳交付版本。若你希望我进一步收紧或调整某一处措辞，请指出具体关注点。）

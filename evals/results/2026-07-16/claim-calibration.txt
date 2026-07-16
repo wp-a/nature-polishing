@@ -1,0 +1,16 @@
+### Refined text
+
+In this retrospective observational study, X was significantly associated with Y. This association does not by itself demonstrate that X directly causes Y, and it does not establish the underlying mechanism or that the relationship extends to all populations.
+
+### Why it is better
+
+- 将"证明 X 直接导致 Y"从因果断言下调为与所观察设计相符的"显著关联"，不再把观察性结果表述为因果证据。
+- 移除了原文对"机制"和"适用于所有人群"的未获支持的普适性主张，使结论强度不超过所述证据。
+- 保留了核心事实（回顾性观察研究、X 与 Y、显著关联）、比较方向与研究设计，仅调整表述强度，未增删任何事实。
+- 采用清晰、克制的学术英语，符合 Discussion 段落陈述发现与其边界的功能。
+
+### Author checks
+
+- 原文之外是否存在可支持"X 直接导致 Y"这一因果结论的依据？
+- 是否存在可支持所述机制成立的依据？
+- 是否存在可支持将该关系推广到所有人群的依据？

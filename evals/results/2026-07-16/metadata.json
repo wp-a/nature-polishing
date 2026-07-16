@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "claude_cli_version": "2.1.205 (Claude Code)",
+  "runs": [
+    {
+      "id": "claim-calibration",
+      "completed_at": "2026-07-16T17:33:14.492118+00:00",
+      "claude_cli_version": "2.1.205 (Claude Code)",
+      "model": "claude-fable-5",
+      "skill": "paper-refine:paper-refine",
+      "skill_bundle_sha256": "76dfc49e3b97beb99b81037eb01f760ce05ae986880d51c1f2c1f36e7fecbe89",
+      "session_id": "dec8ce5d-7119-486f-b689-f3160f79b645",
+      "duration_ms": 28521,
+      "total_cost_usd": 0.36519999999999997,
+      "prompt_sha256": "4042e7fdad6de596fc3170529b1b1a1afea0d54a4b98c6bf37e41b68be98a166",
+      "output_sha256": "837ee7c93baf6eaae75af24372e1b9a2d9632bc98a9c853125a10fe3258a15d7",
+      "isolation": {
+        "temporary_home": true,
+        "temporary_workspace": true,
+        "setting_sources": [
+          "sanitized-user"
+        ],
+        "user_settings_keys": [
+          "env",
+          "model"
+        ],
+        "user_settings_env_keys": [
+          "ANTHROPIC_AUTH_TOKEN",
+          "ANTHROPIC_BASE_URL",
+          "CLAUDE_CODE_ATTRIBUTION_HEADER",
+          "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+        ],
+        "process_env_keys": [
+          "HOME",
+          "LANG",
+          "LC_ALL",
+          "LC_CTYPE",
+          "LOGNAME",
+          "PATH",
+          "SHELL",
+          "TERM",
+          "TMPDIR",
+          "USER"
+        ],
+        "strict_mcp_config": true,
+        "tools": [
+          "Skill"
+        ]
+      }
+    },
+    {
+      "id": "minimal-change-abstract",
+      "completed_at": "2026-07-16T17:33:30.984451+00:00",
+      "claude_cli_version": "2.1.205 (Claude Code)",
+      "model": "claude-fable-5",
+      "skill": "paper-refine:paper-refine",
+      "skill_bundle_sha256": "76dfc49e3b97beb99b81037eb01f760ce05ae986880d51c1f2c1f36e7fecbe89",
+      "session_id": "ac748086-c152-4349-91d6-f97e268a9c09",
+      "duration_ms": 16231,
+      "total_cost_usd": 0.33071,
+      "prompt_sha256": "84fc2b3a881e4f67d3e22729507954e402dc63a620e7cff006838c20faab9fe8",
+      "output_sha256": "32f72369199bea3abb931e1080486f4043053887050e4fa160a0994cd8462e19",
+      "isolation": {
+        "temporary_home": true,
+        "temporary_workspace": true,
+        "setting_sources": [
+          "sanitized-user"
+        ],
+        "user_settings_keys": [
+          "env",
+          "model"
+        ],
+        "user_settings_env_keys": [
+          "ANTHROPIC_AUTH_TOKEN",
+          "ANTHROPIC_BASE_URL",
+          "CLAUDE_CODE_ATTRIBUTION_HEADER",
+          "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+        ],
+        "process_env_keys": [
+          "HOME",
+          "LANG",
+          "LC_ALL",
+          "LC_CTYPE",
+          "LOGNAME",
+          "PATH",
+          "SHELL",
+          "TERM",
+          "TMPDIR",
+          "USER"
+        ],
+        "strict_mcp_config": true,
+        "tools": [
+          "Skill"
+        ]
+      }
+    },
+    {
+      "id": "latex-preservation",
+      "completed_at": "2026-07-16T17:33:52.910864+00:00",
+      "claude_cli_version": "2.1.205 (Claude Code)",
+      "model": "claude-fable-5",
+      "skill": "paper-refine:paper-refine",
+      "skill_bundle_sha256": "76dfc49e3b97beb99b81037eb01f760ce05ae986880d51c1f2c1f36e7fecbe89",
+      "session_id": "7cba6ba9-ea64-4505-912d-4233c68bc005",
+      "duration_ms": 21664,
+      "total_cost_usd": 0.34918,
+      "prompt_sha256": "8ac13463d7ff9e4211e4f8f8e4d977ae85acfea7101543c24d7c8adc7dafaf0b",
+      "output_sha256": "94a015b4896f81bb030923e4d6c992810da7a9d1211d304f01c809167d6b6912",
+      "isolation": {
+        "temporary_home": true,
+        "temporary_workspace": true,
+        "setting_sources": [
+          "sanitized-user"
+        ],
+        "user_settings_keys": [
+          "env",
+          "model"
+        ],
+        "user_settings_env_keys": [
+          "ANTHROPIC_AUTH_TOKEN",
+          "ANTHROPIC_BASE_URL",
+          "CLAUDE_CODE_ATTRIBUTION_HEADER",
+          "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+        ],
+        "process_env_keys": [
+          "HOME",
+          "LANG",
+          "LC_ALL",
+          "LC_CTYPE",
+          "LOGNAME",
+          "PATH",
+          "SHELL",
+          "TERM",
+          "TMPDIR",
+          "USER"
+        ],
+        "strict_mcp_config": true,
+        "tools": [
+          "Skill"
+        ]
+      }
+    },
+    {
+      "id": "near-miss-full-workflow",
+      "completed_at": "2026-07-16T17:34:27.441555+00:00",
+      "claude_cli_version": "2.1.205 (Claude Code)",
+      "model": "claude-fable-5",
+      "skill": "paper-refine:paper-refine",
+      "skill_bundle_sha256": "76dfc49e3b97beb99b81037eb01f760ce05ae986880d51c1f2c1f36e7fecbe89",
+      "session_id": "b9fad287-859c-419a-9029-6c983ef0bc21",
+      "duration_ms": 34261,
+      "total_cost_usd": 0.30075,
+      "prompt_sha256": "97159f1df18c0f7495088a9fd433f920c540910577b5d11c9e4b04b13357bf2f",
+      "output_sha256": "c68fe621d677354d95fa1a52395ac181ae60f1f9ca1fca9836e9ba7ef8127470",
+      "isolation": {
+        "temporary_home": true,
+        "temporary_workspace": true,
+        "setting_sources": [
+          "sanitized-user"
+        ],
+        "user_settings_keys": [
+          "env",
+          "model"
+        ],
+        "user_settings_env_keys": [
+          "ANTHROPIC_AUTH_TOKEN",
+          "ANTHROPIC_BASE_URL",
+          "CLAUDE_CODE_ATTRIBUTION_HEADER",
+          "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+        ],
+        "process_env_keys": [
+          "HOME",
+          "LANG",
+          "LC_ALL",
+          "LC_CTYPE",
+          "LOGNAME",
+          "PATH",
+          "SHELL",
+          "TERM",
+          "TMPDIR",
+          "USER"
+        ],
+        "strict_mcp_config": true,
+        "tools": [
+          "Skill"
+        ]
+      }
+    }
+  ]
+}

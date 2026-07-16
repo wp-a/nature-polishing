@@ -1,0 +1,20 @@
+{
+  "name": "paper-refine",
+  "interface": {
+    "displayName": "PaperRefine"
+  },
+  "plugins": [
+    {
+      "name": "paper-refine",
+      "source": {
+        "source": "local",
+        "path": "./plugins/paper-refine"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    }
+  ]
+}
