@@ -23,7 +23,6 @@ meaning. Examples:
 - removal of redundancy without removing a condition
 - paragraph reordering that preserves the same claim-evidence relationships
 - terminology normalization to an author-established term
-- claim downgrade required by an explicitly stated study design
 
 Use `author-check` when correctness depends on knowledge not established in the
 supplied text. Examples:
@@ -33,6 +32,8 @@ supplied text. Examples:
 - interpreting an ambiguous comparison or pronoun
 - asserting priority, mechanism, causality, broad generalization, or clinical
   value without direct support
+- downgrading a causal, mechanistic, novelty, or generalization claim, even when
+  the supplied design makes the stronger wording unsupported
 - changing a number, unit, sign, sample definition, or statistical statement
 - deleting text that may encode an unstated limitation
 

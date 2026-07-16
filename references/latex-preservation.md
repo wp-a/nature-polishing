@@ -63,10 +63,12 @@ For tables, figures, algorithms, lists, and equations:
 
 ## File output
 
-For a `.tex` file, create `name_refined.tex` by default. Preserve input encoding
-and line endings where practical. Do not insert bilingual notes, tracked-change
-macros, or `% Original:` comments into a submission file unless the user asks
-for that representation.
+For a `.tex` file, create `name_refined.tex` by default. Never overwrite a path
+that already exists. If `name_refined.tex` already exists, use the next free
+numbered path such as `name_refined_2.tex`, or return a patch and report the
+choice. Preserve input encoding and line endings where practical. Do not insert
+bilingual notes, tracked-change macros, or `% Original:` comments into a
+submission file unless the user asks for that representation.
 
 ## LaTeX checklist
 

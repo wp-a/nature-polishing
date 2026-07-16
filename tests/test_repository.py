@@ -24,8 +24,11 @@ def test_ci_runs_the_complete_repository_gate() -> None:
         "pip install -r requirements-dev.txt",
         "scripts/sync_plugin.py --check",
         "scripts/validate_repo.py",
+        "scripts/grade_forward_eval.py",
         "pytest -v",
     ):
         assert command in workflow
     assert '"3.10"' in workflow
     assert '"3.12"' in workflow
+    assert "tags:" in workflow
+    assert '"v*"' in workflow

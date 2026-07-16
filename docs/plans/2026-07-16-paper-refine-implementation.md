@@ -720,6 +720,10 @@ Expected: authenticated account can administer `wp-a/nature-polishing`; default 
 git push origin main
 ```
 
+Wait for the pushed `main` workflow to finish successfully before renaming or
+tagging. Use `gh run list --repo wp-a/nature-polishing --branch main --limit 1`
+to obtain the run and `gh run watch RUN_ID --exit-status` to enforce the gate.
+
 **Step 3: Rename and update discovery metadata**
 
 ```bash
@@ -737,11 +741,21 @@ git remote set-url origin https://github.com/wp-a/paper-refine.git
 
 Verify the new URL, repository description, topics, and default branch before continuing.
 
-**Step 4: Create and push the release tag**
+**Step 4: Create and verify the release tag**
 
 ```bash
 git tag -a v0.1.0 -m "PaperRefine 0.1.0"
 git push origin v0.1.0
+```
+
+The CI workflow includes `v*` tag pushes. Obtain the tag run with
+`gh run list --repo wp-a/paper-refine --branch v0.1.0 --limit 1` and wait with
+`gh run watch RUN_ID --exit-status`. Do not create the GitHub Release unless the
+tag run succeeds.
+
+**Step 5: Create and verify the remote release**
+
+```bash
 gh release create v0.1.0 \
   --repo wp-a/paper-refine \
   --title "PaperRefine 0.1.0" \
@@ -750,7 +764,7 @@ gh release create v0.1.0 \
 
 Before using the full changelog as notes, ensure the file contains a single concise 0.1.0 release section or generate a temporary release-notes excerpt outside the repository.
 
-**Step 5: Verify remote release and CI**
+Then verify:
 
 Run:
 
@@ -760,7 +774,7 @@ gh release view v0.1.0 --repo wp-a/paper-refine
 gh run list --repo wp-a/paper-refine --limit 5
 ```
 
-Wait for the release commit/tag CI run to complete. If CI fails, invoke the GitHub Actions debugging workflow before changing code.
+If either the main or tag CI gate fails, invoke the GitHub Actions debugging workflow before changing code. Never publish the release first and inspect CI afterward.
 
 **Step 6: Final report**
 

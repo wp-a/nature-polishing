@@ -1,0 +1,10 @@
+### Refined text
+
+We evaluated the association between X and Y in 1,204 participants. X was associated with a modest increase in Y after adjustment for prespecified covariates. These findings require validation in independent cohorts.
+
+### Why it is better
+
+- 这段文字已达到发表水准，因此保持原样：三句分别承担目的、结果、局限，结构完整，无需重排。
+- 声明强度与证据匹配得当（"association"、"associated with"、"modest increase" 均未越界为因果或普适结论），任何"提升新颖性"的改写都会有夸大风险，故不改。
+- 数字（1,204）、比较方向（X→Y 的增加）、限定语（"after adjustment for prespecified covariates"）和作者自陈的局限（"require validation in independent cohorts"）都需原样保留，无可精简之处。
+- 未做同义词替换，因为现有措辞简洁准确，替换只会带来无价值的改动。

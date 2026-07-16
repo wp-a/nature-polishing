@@ -31,3 +31,10 @@ def test_preservation_fixtures_have_actionable_constraints() -> None:
         assert case["must_preserve"]
         assert all(token in case["input"] for token in case["must_preserve"])
         assert case["forbidden_additions"]
+
+
+def test_claim_downgrades_require_author_confirmation() -> None:
+    guide = (ROOT / "references" / "change-ledger.md").read_text(encoding="utf-8")
+    safe, author_check = guide.split("Use `author-check`", 1)
+    assert "claim downgrade" not in safe
+    assert "causal" in author_check

@@ -23,6 +23,8 @@ def test_description_has_positive_and_negative_scope() -> None:
         assert phrase in description
     for phrase in ("not for", "from-scratch", "literature search"):
         assert phrase in description
+    for phrase in ("润色论文", "学术润色", "中文转学术英文", "过度主张"):
+        assert phrase in description
 
 
 def test_skill_exposes_the_integrity_and_output_contracts() -> None:
@@ -48,3 +50,38 @@ def test_references_are_one_level_and_exist() -> None:
     assert len(links) == 6
     assert all(link.count("/") == 1 for link in links)
     assert all((ROOT / link).is_file() for link in links)
+
+
+def test_file_output_never_overwrites_an_existing_revision() -> None:
+    skill = SKILL.read_text(encoding="utf-8")
+    latex = (ROOT / "references" / "latex-preservation.md").read_text(
+        encoding="utf-8"
+    )
+    for text in (skill, latex):
+        assert "Never overwrite" in text
+        assert "already exists" in text
+        assert "_refined_2" in text
+
+
+def test_minimal_safe_revision_does_not_invent_plausible_limitations() -> None:
+    text = " ".join(SKILL.read_text(encoding="utf-8").split())
+    for phrase in (
+        "confounders",
+        "bias types",
+        "study structure",
+        "future study designs",
+        "`confounding`",
+        "`reverse causation`",
+        "`single cohort`",
+        "`prospective studies`",
+    ):
+        assert phrase in text
+    for phrase in (
+        "all output sections",
+        "specific new experiments",
+        "exact English heading labels",
+        "does not imply `one cohort`",
+        "must start with `### Refined text`",
+        "does not establish generalization to all populations",
+    ):
+        assert phrase in text

@@ -1,0 +1,14 @@
+### Refined text
+
+```latex
+As shown in Fig.~\ref{fig:main}, the response reached 95\% ($p < 0.05$), a statistically significant result consistent with Smith et al.~\cite{smith2025}.
+```
+
+### Why it is better
+
+- 删除了 "we can clearly see that" 这类空洞的元话语，让句子直接陈述结果，符合学术客观语气。
+- "got to" 改为 "reached"，用词更正式、准确。
+- 将 "this very significant result" 调整为 "a statistically significant result"：去掉了程度副词 "very"（统计显著性由 $p < 0.05$ 判定，不宜用 "very" 修饰强化），并明确为 "statistically significant"，使表述与所给证据相匹配，避免夸大。
+- 用同位语 "a ... result consistent with ..." 合并小句，句子更紧凑连贯。
+
+所有命令、key、公式与转义均原样保留：`Fig.~\ref{fig:main}`、`95\%`、`($p < 0.05$)`、`Smith et al.~\cite{smith2025}`（含 `~` 不换行空格）未作改动。

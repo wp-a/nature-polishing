@@ -24,7 +24,7 @@ claude plugin marketplace add wp-a/paper-refine
 claude plugin install paper-refine@paper-refine
 ```
 
-在 Claude Code 中可以直接描述润色任务，也可以显式调用 PaperRefine Skill。
+在 Claude Code 中推荐显式输入 `使用 $paper-refine ...`。自然语言是否自动选择 Skill 取决于模型和运行模式，不应作为安装验证标准。
 
 ## Codex 手动 Skill 安装
 
@@ -32,9 +32,9 @@ claude plugin install paper-refine@paper-refine
 
 ```bash
 git clone https://github.com/wp-a/paper-refine.git
-mkdir -p ~/.codex/skills/paper-refine
+mkdir -p ~/.codex/skills/paper-refine/references
 cp paper-refine/SKILL.md ~/.codex/skills/paper-refine/SKILL.md
-cp -R paper-refine/references ~/.codex/skills/paper-refine/references
+cp -R paper-refine/references/. ~/.codex/skills/paper-refine/references/
 ```
 
 Codex 的目标目录必须是 `~/.codex/skills/paper-refine`，并同时包含 `SKILL.md` 和整个 `references/` 目录。
@@ -44,17 +44,17 @@ Codex 的目标目录必须是 `~/.codex/skills/paper-refine`，并同时包含 
 全局安装：
 
 ```bash
-mkdir -p ~/.claude/skills/paper-refine
+mkdir -p ~/.claude/skills/paper-refine/references
 cp paper-refine/SKILL.md ~/.claude/skills/paper-refine/SKILL.md
-cp -R paper-refine/references ~/.claude/skills/paper-refine/references
+cp -R paper-refine/references/. ~/.claude/skills/paper-refine/references/
 ```
 
 仅当前项目使用：
 
 ```bash
-mkdir -p .claude/skills/paper-refine
+mkdir -p .claude/skills/paper-refine/references
 cp /path/to/paper-refine/SKILL.md .claude/skills/paper-refine/SKILL.md
-cp -R /path/to/paper-refine/references .claude/skills/paper-refine/references
+cp -R /path/to/paper-refine/references/. .claude/skills/paper-refine/references/
 ```
 
 项目内目标目录是 `.claude/skills/paper-refine`。不要只复制 `SKILL.md`，否则六份按需参考无法加载。

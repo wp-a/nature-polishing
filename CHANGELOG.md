@@ -7,6 +7,7 @@
 - Added Quick and Deep modes for existing manuscript text.
 - Added claim-evidence boundaries, Chinese-to-English revision, natural-prose, LaTeX-preservation, section-revision, and change-ledger references.
 - Added auditable Before/After examples and preservation fixtures.
+- Added four executable forward-evaluation cases with committed raw outputs and deterministic grading.
 - Added Codex and Claude Code plugin manifests backed by one synchronized Skill source.
 - Added Chinese-first and English documentation, tests, repository validation, and CI.
 

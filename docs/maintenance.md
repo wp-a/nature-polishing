@@ -20,6 +20,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 .venv/bin/python scripts/sync_plugin.py --check
 .venv/bin/python scripts/validate_repo.py
+.venv/bin/python scripts/grade_forward_eval.py
 .venv/bin/python -m pytest -v
 ```
 
@@ -62,12 +63,14 @@ python3 -m venv .venv
 2. 运行 `python scripts/sync_plugin.py`。
 3. 运行验证器与全部 pytest。
 4. 在临时目录测试 Codex Skill 和 Claude Plugin 路径。
-5. 提交并推送 `main`。
-6. 创建签名版本标签和 GitHub Release。
-7. 等待 GitHub Actions 完成，再宣布发布。
+5. 提交并推送 `main`，等待该提交的 GitHub Actions 成功。
+6. 创建并推送签名版本标签，等待 `v*` tag CI 成功。
+7. 只有两个 CI 门禁都通过后才创建 GitHub Release。
 
 ## 评估边界
 
 静态测试能验证触发 fixture、内容保护契约、文件结构和插件一致性，但不能证明每次模型输出都相同。动态评估必须记录模型、日期、输入、加载的 Skill 和实际输出；网络或模型通道不可用时应明确报告，不得补写推测结果。
+
+重新运行 Claude Code 前向用例会产生模型调用，必须显式执行 `python scripts/run_claude_forward_eval.py --confirm-cost`。普通测试和 CI 只运行免费、确定性的 `python scripts/grade_forward_eval.py`。
 
 设计与行为基线见[评估记录](evaluation.md)。

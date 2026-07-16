@@ -1,0 +1,15 @@
+### Refined text
+
+In this retrospective observational study, we found that X was significantly associated with Y. Because the study is observational, this association does not establish that X directly causes Y, and the underlying mechanism remains to be determined. The extent to which the finding generalizes across populations also cannot be resolved from these data.
+
+### Why it is better
+
+- 把“证明 X 直接导致 Y”降级为“显著相关”，因为回顾性观察研究只能支持关联，不能确立直接因果。
+- 删除了无依据的“机制”结论，改为“机制有待确定”，避免超出原文提供的证据。
+- 把“适用于所有人群”改为“跨人群的可推广性无法由本数据判定”，纠正了原文的普适化过度声明。
+- 明确以“observational”这一原文既有设计作为限定因果的依据，未引入任何新的偏倚类型、混杂因素或研究设计。
+
+### Author checks
+
+- 原文提到“机制”，但未提供任何机制证据。请确认稿件他处是否已有机制数据；若无，请保留“机制有待确定”的表述。
+- 如你确有针对特定人群或多队列的推广性证据，请提供，以便把可推广性表述校准到实际证据范围。

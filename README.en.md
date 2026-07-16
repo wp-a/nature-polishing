@@ -54,15 +54,15 @@ See the [installation guide](docs/installation.md) for global and project-local 
 ## Try it
 
 ```text
-Polish this Results paragraph. Preserve every number, citation, qualifier, and LaTeX command. Explain material changes briefly.
+Use $paper-refine to polish this Results paragraph. Preserve every number, citation, qualifier, and LaTeX command. Explain material changes briefly.
 ```
 
 ```text
-Translate and revise this Chinese Discussion paragraph into rigorous academic English without adding evidence or mechanisms.
+Use $paper-refine to translate and revise this Chinese Discussion paragraph into rigorous academic English without adding evidence or mechanisms.
 ```
 
 ```text
-Check this existing abstract for causal, generalization, and novelty overclaims. Show a Before/After change ledger.
+Use $paper-refine to check this existing abstract for causal, generalization, and novelty overclaims. Show a Before/After change ledger.
 ```
 
 ## Modes and output
@@ -86,7 +86,7 @@ It is not for full-paper drafting from scratch, literature search, citation disc
 - [Claim calibration](examples/claim-calibration.md)
 - [LaTeX preservation](examples/latex-preservation.md)
 
-The repository validates trigger boundaries, preservation fixtures, frontmatter, both plugin manifests, mirror synchronization, documentation links, and version consistency. See the [evaluation record](docs/evaluation.md) and [maintenance guide](docs/maintenance.md).
+The repository validates trigger boundaries, preservation fixtures, four committed forward-evaluation cases, frontmatter, both plugin manifests, mirror synchronization, documentation links, and version consistency. See the [evaluation record](docs/evaluation.md) and [maintenance guide](docs/maintenance.md).
 
 ## Contributing and license
 

@@ -31,6 +31,15 @@ def test_claim_calibration_exposes_author_checks() -> None:
     assert "回顾性观察研究" in text
 
 
+def test_chinese_example_does_not_invent_per_dataset_consistency() -> None:
+    text = (ROOT / "examples" / "chinese-to-english.md").read_text(
+        encoding="utf-8"
+    )
+    assert "consistent gains across the evaluated datasets" not in text
+    assert "an average of 4.2 percentage points" in text
+    assert "does not by itself establish generalization" in text
+
+
 def test_latex_example_preserves_protected_tokens_before_and_after() -> None:
     text = (ROOT / "examples" / "latex-preservation.md").read_text(
         encoding="utf-8"

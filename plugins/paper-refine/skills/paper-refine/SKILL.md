@@ -1,7 +1,7 @@
 ---
 name: paper-refine
 description: >-
-  Use when a user wants to polish, revise, restructure, or translate existing academic manuscript text into clearer publication-ready English, including abstracts, introductions, results, discussions, methods, conclusions, titles, figure legends, Chinese research drafts, claim calibration, overclaim correction, and tracked before/after explanations. Not for writing a full paper from-scratch, literature search, citation discovery, peer-review reports, reviewer responses, paper-to-PPT, or general non-academic translation.
+  Use when a user wants to polish, revise, restructure, or translate existing academic manuscript text into clearer publication-ready English, including abstracts, introductions, results, discussions, methods, conclusions, titles, figure legends, Chinese research drafts, claim calibration, overclaim correction, and tracked before/after explanations; also when they ask for 润色论文, 英文润色, 学术润色, 论文改写, 中文转学术英文, or 过度主张检查. Not for writing a full paper from-scratch, literature search, citation discovery, peer-review reports, reviewer responses, paper-to-PPT, or general non-academic translation.
 ---
 
 # PaperRefine
@@ -16,6 +16,22 @@ auditable.
   uncertainty, scope, terminology, citations, and stated limitations.
 - Do not fabricate data, references, methods, mechanisms, statistical results,
   novelty, limitations, or supporting evidence.
+- Do not add plausible confounders, bias types, study structure, future study
+  designs, or recommendations unless the supplied text states them. A safer
+  claim must be the smallest evidence-matched rewrite, not a new methods lesson.
+- This evidence boundary applies to all output sections, including revision
+  reasons and `Author checks`. Ask whether supporting evidence already exists;
+  do not prescribe specific new experiments or infer cohort structure.
+- A source saying `one study` does not imply `one cohort`, one dataset, or one
+  population. Describe missing support as “the supplied text does not provide
+  it”; do not convert absence in the input into a fact about the study.
+- Forbidden example: if the source says only “retrospective observational”, do
+  not add `confounding`, `reverse causation`, `selection bias`, `single cohort`,
+  `prospective studies`, or `interventional studies` anywhere in the response.
+  Use only the stated design to say that direct causation is not established.
+- For an unsupported universal claim, prefer “the supplied text does not
+  establish generalization to all populations.” Do not describe the number or
+  composition of studied populations unless the source defines them.
 - Never upgrade association to causation, partial evidence to proof, one cohort
   to universal generalization, or a proposed application to an achieved result.
 - Do not silently resolve ambiguous scientific meaning. Preserve the wording or
@@ -111,6 +127,10 @@ unless the user's target requires it.
 
 Default response order:
 
+Use the exact English heading labels below even when the explanations are in
+Chinese. Do not translate or rename the three labels. The response must start
+with `### Refined text`; omit mode announcements and editorial preambles.
+
 ### Refined text
 
 Return clean manuscript prose, not a code block, unless a code block is needed
@@ -138,6 +158,9 @@ of edits.
   before editing.
 - By default, preserve the source and create a sibling with `_refined` before
   the extension, or return a patch when that better fits the repository.
+- Never overwrite a path that already exists. If `name_refined.ext` already
+  exists, choose the next free numbered path such as `name_refined_2.ext`, or
+  return a patch; report the chosen path to the user.
 - Edit in place only when the user explicitly requests it.
 - Preserve the source encoding and file format. Do not convert Markdown, LaTeX,
   or plain text into another format without being asked.

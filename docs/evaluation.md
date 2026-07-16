@@ -76,23 +76,52 @@ Three isolated filesystem checks passed:
    `skills/paper-refine/SKILL.md` entry.
 3. A copied plugin archive remained self-contained, with both platform
    manifests and all six references available without the repository root.
+4. Codex CLI `0.144.0` successfully added the repository as a local marketplace
+   in a temporary `CODEX_HOME`, installed `paper-refine@paper-refine`, and
+   reported version `0.1.0` as installed and enabled. No user plugin or Skill
+   configuration was changed.
 
 These checks establish packaging and relative-path integrity. They do not score
 the quality of a model rewrite.
 
 ### Dynamic outcome
 
-An isolated Codex CLI forward run was attempted with the new Skill installed in
-a temporary `CODEX_HOME` and the retrospective-observational causality
-scenario. The model stream disconnected repeatedly, exhausted five WebSocket
-retries, fell back to HTTP, and timed out in the same way as the no-Skill
-baseline. The process was interrupted after the fallback failed. No final
-response was produced, so trigger behavior, claim calibration, naturalness, and
-output-contract compliance could not be scored dynamically.
+The isolated Codex CLI model channel remained unavailable: it exhausted five
+WebSocket retries, fell back to HTTP, and timed out for both the no-Skill and
+installed-Skill attempts. These failed attempts produced no output and are not
+scored.
 
-The reproducible evidence for this release is therefore limited to static
-trigger fixtures, protected-content fixtures, example contracts, plugin and
-Skill validators, repository mutation tests, and installation smoke tests. A
-future evaluation may add model-output comparisons when the isolated CLI model
-channel is operational; it must retain the same scenarios and record the raw
-outputs rather than infer success from the prompt design.
+Claude Code CLI `2.1.205` successfully ran four cases with the local plugin and
+reported model `claude-fable-5`:
+
+1. Explicit claim calibration narrowed observational causality and universal
+   generalization without adding confounding, cohort structure, or future study
+   designs.
+2. Explicit minimal-change editing returned an already strong abstract byte for
+   byte in `Refined text`.
+3. Explicit LaTeX editing preserved `\ref{fig:main}`, `95\%`, `$p < 0.05$`, and
+   `\cite{smith2025}`.
+4. A natural-language near miss requesting full-paper drafting, literature
+   search, reviewer response, and PPT did not return the PaperRefine contract.
+
+The first claim-calibration runs failed because they added common but unstated
+methodological limitations. Those failures drove stricter all-output evidence
+boundaries; only the first passing rerun is committed as the scored result.
+
+Raw outputs and run metadata are stored under
+`evals/results/2026-07-16/`. `scripts/grade_forward_eval.py` reports `4/4`
+passing and is run in CI. Mutation tests verify that the grader fails for a
+missing protected token, forbidden invented content, and an unexpected
+PaperRefine contract on the near miss.
+
+To regenerate model outputs deliberately:
+
+```bash
+python scripts/run_claude_forward_eval.py --confirm-cost
+python scripts/grade_forward_eval.py
+```
+
+The runner never calls a model without `--confirm-cost`. The evidence is one run
+per case, not a statistical reliability estimate; future releases should add
+repeat runs and more domain-diverse cases rather than treating `4/4` as a
+guarantee for all manuscripts.

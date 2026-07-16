@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    tags:
+      - "v*"
   pull_request:
 
 permissions:
@@ -37,6 +39,9 @@ jobs:
 
       - name: Validate repository contracts
         run: python scripts/validate_repo.py
+
+      - name: Grade committed forward evaluations
+        run: python scripts/grade_forward_eval.py
 
       - name: Run tests
         run: python -m pytest -v

@@ -54,18 +54,18 @@ claude plugin install paper-refine@paper-refine
 ## 直接这样用
 
 ```text
-润色这段英文论文，保留所有数字、引用和限定条件，并用中文说明关键修改。
+使用 $paper-refine 润色这段英文论文，保留所有数字、引用和限定条件，并用中文说明关键修改。
 ```
 
 ```text
-把这段中文 Results 改写成严谨、自然的学术英文，不要新增实验或机制。
+使用 $paper-refine 把这段中文 Results 改写成严谨、自然的学术英文，不要新增实验或机制。
 ```
 
 ```text
-检查这段 Discussion 的因果、泛化和创新性主张；给我 Before/After 修改对照。
+使用 $paper-refine 检查这段 Discussion 的因果、泛化和创新性主张；给我 Before/After 修改对照。
 ```
 
-在 Codex 中也可以显式写 `使用 $paper-refine ...`。通常直接描述任务即可自动触发。
+推荐显式写 `使用 $paper-refine ...`，这样 Codex 与 Claude Code 都会稳定加载同一套规则。自然语言自动选择取决于当前模型和运行模式，不作为可靠调用方式。
 
 ## 两种工作模式
 
@@ -114,6 +114,7 @@ PaperRefine 处理**已经存在的学术文本**：
 
 - 24 个触发边界 fixture：12 个正例，12 个近似误触发反例。
 - 保护语料覆盖数字、否定、比较方向、人群范围、引用和 LaTeX。
+- 4 个已提交前向用例：主张校准、最小改动、LaTeX 保真和近似误触发，CI 自动评分。
 - 自动检查 frontmatter、插件清单、镜像同步、文档链接和版本一致性。
 - 示例只证明可复现的编辑行为，不宣传投稿成功率或 AI 检测分数。
 

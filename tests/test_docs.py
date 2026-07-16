@@ -26,6 +26,8 @@ def test_chinese_readme_proves_value_and_installability() -> None:
     ):
         assert phrase in readme
     assert readme.index("Before") < readme.index("## 安装")
+    assert "使用 $paper-refine" in readme
+    assert "即可自动触发" not in readme
 
 
 def test_english_readme_covers_the_same_product() -> None:
@@ -40,6 +42,7 @@ def test_english_readme_covers_the_same_product() -> None:
         "scientific facts",
     ):
         assert phrase in readme
+    assert "Use $paper-refine" in readme
 
 
 def test_installation_docs_cover_both_platforms_and_migration() -> None:
@@ -55,6 +58,12 @@ def test_installation_docs_cover_both_platforms_and_migration() -> None:
         "验证",
     ):
         assert phrase in text
+    for command in (
+        "cp -R paper-refine/references/. ~/.codex/skills/paper-refine/references/",
+        "cp -R paper-refine/references/. ~/.claude/skills/paper-refine/references/",
+        "cp -R /path/to/paper-refine/references/. .claude/skills/paper-refine/references/",
+    ):
+        assert command in text
 
 
 def test_release_and_maintenance_docs_exist() -> None:
