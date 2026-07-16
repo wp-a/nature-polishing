@@ -14,3 +14,18 @@ def test_repository_scaffold() -> None:
     ignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
     for pattern in (".venv/", "__pycache__/", ".pytest_cache/", "dist/"):
         assert pattern in ignore
+
+
+def test_ci_runs_the_complete_repository_gate() -> None:
+    workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(
+        encoding="utf-8"
+    )
+    for command in (
+        "pip install -r requirements-dev.txt",
+        "scripts/sync_plugin.py --check",
+        "scripts/validate_repo.py",
+        "pytest -v",
+    ):
+        assert command in workflow
+    assert '"3.10"' in workflow
+    assert '"3.12"' in workflow
